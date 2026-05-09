@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Your personal dashboard — focus timer, tasks, quick links, and more." />
+  <title>My Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== THEME TOGGLE ===== -->
+  <button id="theme-toggle" class="icon-btn" title="Toggle light/dark mode" aria-label="Toggle theme">
+    <span id="theme-icon">☀️</span>
+  </button>
+
+  <!-- ===== NAME MODAL ===== -->
+  <div id="name-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h2 id="modal-title">Welcome! 👋</h2>
+      <p>What should I call you?</p>
+      <input id="name-input" type="text" placeholder="Your name…" maxlength="30" autocomplete="off" />
+      <button id="name-save-btn" class="btn btn-primary">Save</button>
+    </div>
+  </div>
+
+  <main class="dashboard">
+
+    <!-- ===== HERO: GREETING + CLOCK ===== -->
+    <section class="card hero-card" id="hero">
+      <div class="hero-left">
+        <div id="clock" class="clock">00:00:00</div>
+        <div id="date-display" class="date-display"></div>
+      </div>
+      <div class="hero-right">
+        <h1 id="greeting" class="greeting">Good morning!</h1>
+        <button id="edit-name-btn" class="btn btn-ghost btn-sm" title="Change your name">✏️ Change name</button>
+      </div>
+    </section>
+
+    <!-- ===== FOCUS TIMER ===== -->
+    <section class="card timer-card" id="timer-section">
+      <div class="card-header">
+        <h2>🍅 Focus Timer</h2>
+        <div class="timer-duration-control">
+          <label for="custom-duration">Minutes:</label>
+          <input id="custom-duration" type="number" min="1" max="180" value="25" />
+        </div>
+      </div>
+
+      <div id="timer-ring-wrap">
+        <svg class="timer-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-bg" cx="60" cy="60" r="52" />
+          <circle id="ring-progress" class="ring-progress" cx="60" cy="60" r="52" />
+        </svg>
+        <div id="timer-display" class="timer-display">25:00</div>
+      </div>
+
+      <div class="timer-controls">
+        <button id="timer-start" class="btn btn-primary">▶ Start</button>
+        <button id="timer-pause" class="btn btn-secondary" disabled>⏸ Pause</button>
+        <button id="timer-reset" class="btn btn-ghost">↺ Reset</button>
+      </div>
+
+      <div id="timer-status" class="timer-status">Ready to focus</div>
+    </section>
+
+    <!-- ===== TO-DO LIST ===== -->
+    <section class="card todo-card" id="todo-section">
+      <div class="card-header">
+        <h2>✅ Tasks</h2>
+        <div class="sort-control">
+          <label for="sort-select">Sort:</label>
+          <select id="sort-select">
+            <option value="default">Default</option>
+            <option value="alpha">A → Z</option>
+            <option value="done">Done last</option>
+          </select>
+        </div>
+      </div>
+
+      <form id="todo-form" class="input-row" autocomplete="off">
+        <input id="todo-input" type="text" placeholder="Add a new task…" maxlength="120" />
+        <button type="submit" class="btn btn-primary btn-icon" title="Add task">+</button>
+      </form>
+
+      <ul id="todo-list" class="task-list" aria-label="Task list"></ul>
+
+      <p id="todo-empty" class="empty-hint">No tasks yet — add one above!</p>
+    </section>
+
+    <!-- ===== QUICK LINKS ===== -->
+    <section class="card links-card" id="links-section">
+      <div class="card-header">
+        <h2>🔗 Quick Links</h2>
+      </div>
+
+      <form id="link-form" class="input-row link-form" autocomplete="off">
+        <input id="link-name-input" type="text" placeholder="Label (e.g. YouTube)" maxlength="30" />
+        <input id="link-url-input" type="url" placeholder="URL (https://…)" />
+        <button type="submit" class="btn btn-primary btn-icon" title="Add link">+</button>
+      </form>
+
+      <div id="links-grid" class="links-grid" aria-label="Quick links"></div>
+      <p id="links-empty" class="empty-hint">No links yet — add some above!</p>
+    </section>
+
+  </main>
+
+  <!-- ===== EDIT TASK MODAL ===== -->
+  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-box">
+      <h2 id="edit-modal-title">Edit Task</h2>
+      <input id="edit-task-input" type="text" maxlength="120" />
+      <div class="modal-actions">
+        <button id="edit-save-btn" class="btn btn-primary">Save</button>
+        <button id="edit-cancel-btn" class="btn btn-ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div id="toast" class="toast hidden" role="alert" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
